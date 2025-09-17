@@ -1,0 +1,204 @@
+/* src/App.css */
+
+/* --- 1. Modern Color Scheme & Font Setup --- */
+:root {
+  --primary-color: #6d5dfc;
+  --background-color: #f6f8fa;
+  --surface-color: #ffffff;
+  --text-color: #24292e;
+  --subtle-text-color: #586069;
+  --border-color: #e1e4e8;
+  --shadow-color: rgba(109, 93, 252, 0.15);
+}
+
+body {
+  margin: 0;
+  background-color: var(--background-color);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Import Inter font for a cleaner look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* --- 2. Main App Container & Status Styles (Loading/Error) --- */
+.app-container {
+  transition: padding 0.4s ease-out;
+}
+
+.status-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.25rem;
+  color: var(--subtle-text-color);
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- 3. Centered Search View --- */
+.app-container.view-searching {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.search-view {
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.search-view h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.search-input {
+  width: 450px;
+  max-width: 90vw;
+  padding: 16px 24px;
+  font-size: 1rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px var(--shadow-color);
+}
+
+/* --- 4. Results View --- */
+.app-container.view-results {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: var(--surface-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.results-header h2 {
+  margin: 0;
+  margin-left: auto; /* Pushes the title to the right */
+  font-size: 1.25rem;
+  color: var(--subtle-text-color);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-button:hover, .back-button:focus {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+/* --- 5. Shared Emoji Grid & Items --- */
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 15px;
+}
+
+.emoji-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  padding: 15px;
+  border-radius: 12px;
+  background-color: var(--background-color);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.emoji-item:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.no-results {
+  grid-column: 1 / -1; /* Make it span all columns */
+  text-align: center;
+  color: var(--subtle-text-color);
+  font-size: 1.2rem;
+  padding: 40px 0;
+}
+
+/* --- 6. Animation & Responsiveness --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .search-view h1 {
+    font-size: 2.25rem;
+  }
+  
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .results-header h2 {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .app-container.view-results {
+    margin: 20px;
+    padding: 15px;
+  }
+}
